@@ -1,18 +1,26 @@
-# Stellar Burgers — юнит-тесты
+# Задание 1: Юнит-тесты
 
-Юнит-тесты класса `Burger` для приложения Stellar Burgers (диплом, часть 2, задание 1).
+Автотесты для проверки программы, которая помогает заказать бургер в Stellar Burgers (диплом, часть 2, задание 1).
 
-## Структура
+Код программы (`praktikum`) взят из официальной заготовки и не менялся.
 
-- `src/burger.py` — тестируемый код: класс `Burger`.
-- `data/burger.py` — вспомогательные модели `Bun`, `Ingredient`, `IngredientTypes`.
-- `tests/test_burger.py` — юнит-тесты с моками и параметризацией.
+## Реализованные сценарии
 
-## Запуск
+Созданы юнит-тесты, покрывающие классы `Bun`, `Burger`, `Ingredient`, `Database`.
 
-```bash
-pip install -r requirements.txt
-pytest tests/ --cov=src --cov=data --cov-report=term-missing
-```
+Процент покрытия 100% (отчёт: `htmlcov/index.html`).
 
-Покрытие кода — 100%.
+## Структура проекта
+
+- `praktikum` — пакет, содержащий код программы (Bun, Burger, Ingredient, Database, ingredient_types);
+- `tests` — пакет, содержащий тесты, разделённые по классам: `bun_test.py`, `burger_test.py`, `ingredient_test.py`, `database_test.py`.
+
+## Запуск автотестов
+
+**Установка зависимостей**
+
+> `pip install -r requirements.txt`
+
+**Запуск автотестов и создание HTML-отчёта о покрытии**
+
+> `pytest --cov=praktikum --cov-report=html`
