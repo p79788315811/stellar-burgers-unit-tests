@@ -1,17 +1,17 @@
 from praktikum.ingredient import Ingredient
 from praktikum.ingredient_types import INGREDIENT_TYPE_FILLING, INGREDIENT_TYPE_SAUCE
+import pytest
 
 
 class TestIngredientGetType:
-    def test_get_type_returns_sauce(self):
-        ingredient = Ingredient(INGREDIENT_TYPE_SAUCE, 'hot sauce', 100)
+    @pytest.mark.parametrize(
+        'ingredient_type',
+        [INGREDIENT_TYPE_SAUCE, INGREDIENT_TYPE_FILLING],
+    )
+    def test_get_type_returns_expected_type(self, ingredient_type):
+        ingredient = Ingredient(ingredient_type, 'ingredient', 100)
 
-        assert ingredient.get_type() == INGREDIENT_TYPE_SAUCE
-
-    def test_get_type_returns_filling(self):
-        ingredient = Ingredient(INGREDIENT_TYPE_FILLING, 'cutlet', 100)
-
-        assert ingredient.get_type() == INGREDIENT_TYPE_FILLING
+        assert ingredient.get_type() == ingredient_type
 
 
 class TestIngredientGetName:
